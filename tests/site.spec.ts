@@ -6,10 +6,13 @@ test("brand, footer, and links are consistent", async ({ page }) => {
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
   await expect(page).toHaveTitle(/Royal Raje Interior/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Royal Raje");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("beautifully yours");
   const footer = page.getByRole("contentinfo");
   await footer.scrollIntoViewIfNeeded();
   await expect(footer.getByRole("img", { name: /Royal Raje Interior/ })).toBeVisible();
+  const logo = footer.getByRole("img", { name: /Royal Raje Interior/ });
+  await expect(logo).toHaveAttribute("src", "/images/royal-raje-crest.png");
+  await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   await expect(footer.getByRole("link", { name: "+91 74278 58138", exact: true })).toHaveAttribute("href", "tel:+917427858138");
   await expect(footer.getByRole("link", { name: "+91 86965 34480", exact: true })).toHaveAttribute("href", "tel:+918696534480");
   await expect(footer.getByRole("link", { name: /Get directions/ })).toHaveAttribute("href", /google.com\/maps\/search/);
@@ -149,4 +152,20 @@ test("page and WhatsApp panel pass automated accessibility checks", async ({ pag
   await page.getByRole("button", { name: "Open WhatsApp chat", exact: true }).click();
   const chat = await new AxeBuilder({ page }).include("#whatsapp-chat").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
   expect(chat.violations).toEqual([]);
+});
+
+test("small mobile screens keep the hero and navigation usable", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const heading = page.getByRole("heading", { level: 1 });
+  await expect(heading).toBeVisible();
+  const bounds = await heading.boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(320);
+  await expect(page.getByRole("link", { name: /Explore our designs/ })).toBeVisible();
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(page.getByRole("dialog", { name: "Explore Royal Raje Interior" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });

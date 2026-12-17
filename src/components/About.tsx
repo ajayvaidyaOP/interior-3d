@@ -60,7 +60,7 @@ export default function About() {
             <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/25 blur-[90px]" />
             {/* crest backplate */}
             <motion.div style={{ y: reducedMotion ? 0 : y2 }} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-              <Crest className="h-72 w-72 opacity-[0.16]" />
+              <Crest className="h-48 w-auto opacity-[0.16]" />
             </motion.div>
             {/* bedroom card — back */}
             <motion.div style={{ y: reducedMotion ? 0 : y1 }} className="absolute left-2 top-10 w-56">

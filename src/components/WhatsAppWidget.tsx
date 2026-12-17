@@ -57,7 +57,7 @@ export default function WhatsAppWidget() {
             className="whatsapp-panel absolute bottom-[76px] right-0 w-[350px] max-w-[calc(100vw-32px)] origin-bottom-right overflow-hidden rounded-[20px] border border-gold/25 bg-panel shadow-[0_20px_80px_#0009]"
           >
             <div className="flex items-center gap-3 border-b border-gold/15 bg-noir/60 px-5 py-4">
-              <Crest className="h-14 w-12" />
+              <Crest className="h-14 w-auto" />
               <div className="min-w-0 flex-1">
                 <h2 id="whatsapp-heading" className="font-display text-lg text-ivory">Royal Raje Interior</h2>
                 <p className="mt-1 flex items-center gap-1.5 text-[10px] tracking-wide text-mute"><span className="size-1.5 rounded-full bg-[#70cb90]" /> Your Pune design studio</p>
