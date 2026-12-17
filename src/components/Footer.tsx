@@ -27,7 +27,7 @@ export default function Footer() {
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:gap-x-10 sm:gap-y-12 lg:grid-cols-[1.2fr_.65fr_1fr_1.1fr] lg:gap-x-12 lg:py-16">
           <div className="col-span-2 sm:col-span-1">
-            <a href="#home" aria-label="Royal Raje Interior home" className="inline-block"><Crest className="h-[142px] w-[132px]" decorative={false} /></a>
+            <a href="#home" aria-label="Royal Raje Interior home" className="inline-block"><Crest className="h-[136px] w-auto" decorative={false} /></a>
             <p className="mt-5 max-w-[245px] text-[13px] leading-6 text-mute">Thoughtful interiors. Lasting impressions.<br />Designed around the way you live.</p>
             <p className="mt-4 text-[9px] font-semibold uppercase tracking-[.22em] text-gold/80">RR Interior Hub <span className="mx-1 text-bronze">/</span> Pune</p>
           </div>
